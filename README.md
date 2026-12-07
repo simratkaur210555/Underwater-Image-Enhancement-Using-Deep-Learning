@@ -1,283 +1,206 @@
 
 # 🌊 Underwater Image Enhancement Using Deep Learning
 
-### Enhancing Underwater Visibility Through Adaptive Image Processing and Deep Learning
+<p align="center">
+  <strong>An intelligent deep learning-based approach for enhancing underwater images through adaptive image processing and CNN-based refinement.</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" />
+  <img src="https://img.shields.io/badge/TensorFlow-Keras-orange?logo=tensorflow" />
+  <img src="https://img.shields.io/badge/OpenCV-Image%20Processing-green?logo=opencv" />
+  <img src="https://img.shields.io/badge/Deep%20Learning-CNN-red" />
+  <img src="https://img.shields.io/badge/Interface-Gradio-orange" />
+  <img src="https://img.shields.io/badge/Platform-Google%20Colab-yellow?logo=googlecolab" />
+</p>
+
+---
+
+## 📌 Project Overview
+
+Underwater images often suffer from poor visibility, color distortion, low contrast, haze, and loss of important visual details. These problems occur because water absorbs and scatters light differently across color channels, making underwater photographs appear greenish, bluish, or faded.
+
+This project presents a **Deep Learning-based Underwater Image Enhancement Framework** that combines adaptive image processing techniques with a Convolutional Neural Network (CNN) to improve underwater image quality.
+
+The framework first applies classical enhancement techniques to correct color imbalance and improve contrast. The enhanced image is then refined using a CNN trained in LAB color space. This combination helps improve visual appearance while preserving important image details.
+
+The project also evaluates enhancement performance using commonly used image quality metrics and provides an interactive interface through Gradio.
+
+### 🎯 Main Objectives
+
+- Improve underwater image visibility and clarity.
+- Reduce greenish and bluish color distortions.
+- Enhance image contrast and brightness.
+- Recover more natural-looking colors.
+- Preserve important structures and visual details.
+- Combine traditional image processing with deep learning.
+- Evaluate enhancement performance using multiple image quality metrics.
+- Provide an interactive interface for testing underwater images.
+
+---
+
+## 🖼️ Project Pipeline
+
+The complete framework follows a multi-stage enhancement process, beginning with an underwater input image and ending with the final enhanced output.
 
 <p align="center">
   <img src="Adaptive%20Underwater%20Image%20Enhancement%20Pipeline.png" alt="Adaptive Underwater Image Enhancement Pipeline" width="100%">
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange?logo=tensorflow&logoColor=white" alt="TensorFlow">
-  <img src="https://img.shields.io/badge/Keras-CNN-red?logo=keras&logoColor=white" alt="Keras">
-  <img src="https://img.shields.io/badge/OpenCV-Image%20Processing-green?logo=opencv&logoColor=white" alt="OpenCV">
-  <img src="https://img.shields.io/badge/Gradio-Interactive%20Demo-orange?logo=gradio&logoColor=white" alt="Gradio">
-  <img src="https://img.shields.io/badge/Domain-Computer%20Vision-blueviolet" alt="Computer Vision">
-</p>
-
 ---
 
-## ✨ Project Overview
-
-Underwater images are often affected by colour distortion, poor visibility, low contrast, uneven illumination and haze. These problems occur because water absorbs and scatters light, resulting in images that frequently appear blue or green, with reduced brightness and loss of important visual details.
-
-**Underwater Image Enhancement Using Deep Learning** is a hybrid image enhancement project that combines adaptive image-processing techniques with a deep learning-based Convolutional Neural Network (CNN).
-
-The system follows a multi-stage enhancement approach. It first analyses and corrects the colour characteristics of an underwater image, improves its contrast, and then uses a LAB-based residual U-Net CNN to refine the processed result.
-
-Unlike a conventional enhancement method that applies identical correction parameters to every image, this project incorporates adaptive parameter selection based on image characteristics.
-
-The objective is to produce clearer, more balanced and visually improved underwater images while retaining important structures and details.
-
-### What makes this project interesting?
-
-- 🎨 **Adaptive Colour Correction:** Handles different underwater colour conditions, including blue and green colour casts.
-- 🌈 **Contrast Enhancement:** Uses CLAHE to improve local contrast and visibility.
-- 🧠 **Deep Learning Refinement:** Uses a residual U-Net CNN to further refine enhanced images.
-- 🔬 **LAB Colour Space:** Separates lightness and chromatic information for more controlled processing.
-- 📊 **Image Quality Evaluation:** Evaluates results using UCIQE, UIQM, PSNR and SSIM.
-- 🖥️ **Interactive Interface:** Includes a Gradio-based demonstration for testing underwater images.
-
----
-
-## 📌 Table of Contents
-
-- [Project Overview](#-project-overview)
-- [The Problem](#-the-problem)
-- [Key Features](#-key-features)
-- [How the System Works](#-how-the-system-works)
-- [Enhancement Techniques](#-enhancement-techniques)
-- [Deep Learning Architecture](#-deep-learning-architecture)
-- [Dataset and Training](#-dataset-and-training)
-- [Performance Evaluation](#-performance-evaluation)
-- [Visual Results](#-visual-results)
-- [Technology Stack](#-technology-stack)
-- [Project Structure](#-project-structure)
-- [Installation and Setup](#-installation-and-setup)
-- [Running the Project](#-running-the-project)
-- [Interactive Demonstration](#-interactive-demonstration)
-- [Limitations](#-limitations)
-- [Future Improvements](#-future-improvements)
-
----
-
-## 🔍 The Problem
-
-Capturing high-quality images underwater is challenging because light behaves differently when travelling through water.
-
-Some of the common problems include:
-
-| Underwater Degradation | Description |
-|---|---|
-| 🔵 Blue Colour Cast | Red wavelengths are absorbed more rapidly, resulting in blue-dominant images. |
-| 🟢 Green Colour Cast | Suspended particles, algae and environmental conditions can cause greenish colour distortion. |
-| 🌫️ Underwater Haze | Light scattering reduces visibility and makes objects appear blurred. |
-| 🌑 Low Brightness | Limited light penetration produces dark and poorly illuminated images. |
-| 📉 Reduced Contrast | Scattering and uneven illumination reduce the distinction between objects and their surroundings. |
-| 🔎 Detail Loss | Fine textures, edges and object boundaries become difficult to distinguish. |
-
-Traditional image enhancement techniques can improve some of these conditions, but fixed parameters may not work equally well for every underwater scene.
-
-This project addresses these challenges through a combination of adaptive image processing and CNN-based refinement.
-
----
-
-## 🚀 Key Features
+## ✨ Key Features
 
 | Feature | Description |
 |---|---|
-| Adaptive White Balancing | Corrects underwater colour imbalance using image statistics. |
-| UWBal Processing | Performs colour compensation and brightness-aware contrast enhancement. |
-| Percentile-Based Correction | Uses percentile-based intensity stretching for improved colour distribution. |
-| CLAHE | Improves local contrast through adaptive histogram equalisation. |
-| LAB Colour Processing | Separates lightness from chromatic information. |
-| Residual U-Net CNN | Refines the processed image through deep learning. |
-| Pseudo-Target Generation | Creates training targets using controlled image-processing operations. |
-| Composite Loss Function | Combines reconstruction, structural, smoothness and image-quality-related objectives. |
-| Quality Assessment | Calculates UCIQE, UIQM, PSNR and SSIM. |
-| Gradio Interface | Provides an interactive way to test the enhancement pipeline. |
+| Adaptive White Balancing | Corrects underwater color distortions based on image characteristics. |
+| Percentile-Based White Balancing | Improves color distribution by adjusting individual color channels. |
+| CLAHE Enhancement | Improves local contrast and visibility. |
+| LAB Color Space Processing | Separates image brightness information from color information for more controlled enhancement. |
+| CNN-Based Refinement | Uses a Residual U-Net architecture to refine enhanced images. |
+| Residual Learning | Helps the network learn image corrections while retaining original image information. |
+| Image Quality Evaluation | Evaluates results using UCIQE, UIQM, PSNR, and SSIM. |
+| Interactive Gradio Interface | Allows users to upload images and experiment with enhancement settings. |
 
 ---
 
-## ⚙️ How the System Works
+## ⚙️ Methodology
 
-The complete enhancement process consists of three major stages.
+The proposed framework consists of multiple stages. Each stage addresses a different type of underwater image degradation.
 
-### Stage 1 — UWBal: Adaptive Colour Compensation
+### 1. Input Image
 
-The first stage analyses the input image and estimates its dominant colour characteristics using average RGB channel values.
+The process begins with an underwater image containing common visual problems such as:
 
-Based on the detected condition, the system applies different correction strengths.
+- Green or blue color dominance.
+- Poor illumination.
+- Low contrast.
+- Haze and reduced visibility.
+- Loss of fine details.
 
-The implemented colour compensation settings are:
+The input image is passed through the classical enhancement pipeline.
 
-| Image Condition | Red Channel Adjustment | Green Channel Adjustment |
-|---|---:|---:|
-| Green-dominant | +25% | -8% |
-| Blue-dominant | +30% | No additional reduction |
-| Balanced / Other | +10% | No additional reduction |
+### 2. Adaptive White Balancing (UWBal)
 
-After colour correction, the image is converted from RGB to LAB colour space.
+Underwater images often have an unnatural color appearance because different wavelengths of light are absorbed at different rates.
 
-CLAHE is applied to the L (lightness) channel to improve local contrast without directly applying histogram equalisation to the colour channels.
+The adaptive white balancing stage analyzes the average color characteristics of the input image and applies suitable color corrections.
 
-The CLAHE clip limit is selected according to average lightness:
+Depending on the dominant color characteristics, the system adjusts the red and green channels to reduce unwanted color casts.
 
-| Average Lightness | Clip Limit |
-|---|---:|
-| Below 100 | 1.8 |
-| 100 or above | 1.2 |
+This stage aims to:
 
-A tile grid of 16 × 16 is used.
+- Reduce excessive green and blue tones.
+- Improve overall color balance.
+- Make underwater objects appear more natural.
+- Prepare the image for further enhancement.
 
-The resulting lightness channel is blended with the original lightness:
+### 3. Percentile-Based White Balancing
 
-\[
-L_{\text{new}}=0.55L+0.45CLAHE(L)
-\]
+The framework also incorporates percentile-based white balancing to improve the distribution of colors.
 
-This stage improves colour balance and local visibility.
+This technique examines the intensity distribution of individual color channels and adjusts their ranges.
 
-### Stage 2 — Percentile-Based White Balancing
+Different channel weights are used to control the strength of correction, helping improve color balance without applying the same correction intensity to every channel.
 
-The second stage performs additional colour correction using percentile-based intensity stretching.
+### 4. CLAHE-Based Contrast Enhancement
 
-Instead of relying on the absolute minimum and maximum values, the algorithm uses the 3rd and 97th percentiles of each colour channel.
+Contrast Limited Adaptive Histogram Equalization (CLAHE) is used to improve local contrast.
 
-This reduces the influence of extreme pixel values.
+Unlike conventional histogram equalization, CLAHE works on smaller regions of the image and limits excessive contrast amplification.
 
-The correction weights are:
+In this project, CLAHE is applied to the brightness component of the image in LAB color space.
 
-| Channel | Weight |
-|---|---:|
-| Red | 1.0 |
-| Green | 0.6 |
-| Blue | 0.4 |
+The technique helps:
 
-A global correction strength of 0.5 is used.
+- Improve visibility in darker regions.
+- Reveal details that are difficult to distinguish.
+- Enhance local contrast.
+- Improve the overall appearance of underwater scenes.
 
-The correction can be represented as:
+### 5. LAB Color Space Processing
 
-\[
-C_{\text{new}}=C+0.5w(C_{\text{stretched}}-C)
-\]
+The framework uses LAB color space to separate brightness information from color information.
 
-Where:
+This allows brightness enhancement to be performed independently of color correction.
 
-- \(C\) = Original channel
-- \(C_{\text{stretched}}\) = Percentile-stretched channel
-- \(w\) = Channel-specific correction weight
+The LAB representation is particularly useful for the CNN refinement stage because it allows the model to learn corrections while working with separate lightness and color components.
 
-This stage further adjusts the intensity distribution and helps reduce remaining colour imbalance.
+### 6. CNN-Based Image Refinement
 
-### Stage 3 — LAB-Based Residual U-Net CNN
+After classical enhancement, the image is passed through a Convolutional Neural Network for further refinement.
 
-The final stage uses a deep learning model to refine the processed image.
+The project uses a **Residual U-Net architecture** developed using TensorFlow and Keras.
 
-The CNN operates on normalised LAB images and predicts residual corrections rather than generating an entirely new image.
+The network learns image corrections from training examples and generates a residual refinement that is applied to the input image.
 
-The model:
+The architecture includes:
 
-- Extracts image features through convolutional layers.
-- Captures spatial information using an encoder-decoder structure.
-- Uses skip connections to preserve fine details.
-- Predicts residual corrections using a final convolutional layer.
-- Adds the predicted residual to the original LAB input.
+- Encoder blocks for extracting image features.
+- A bottleneck layer for deeper feature representation.
+- Decoder blocks for reconstructing image information.
+- Skip connections for retaining spatial details.
+- A final convolutional layer for generating the refinement output.
 
-The predicted residual is scaled by 0.16 before being added to the input image.
+The network contains approximately 1.95 million trainable parameters.
 
-This allows the network to make controlled refinements to the processed image.
+### 7. Residual Learning
 
----
+Residual learning allows the CNN to focus on correcting remaining image distortions instead of generating an entirely new image.
 
-## 🔄 Complete Enhancement Workflow
+The network learns additional corrections that are combined with the classically enhanced image.
 
-The following diagram illustrates the complete image-enhancement process.
+This approach helps retain useful information from earlier enhancement stages while improving the final visual output.
 
-```mermaid
-flowchart TD
-    A["📷 Original Underwater Image"] --> B["UWBal Processing"]
-    B --> C["Adaptive Colour Compensation"]
-    C --> D["LAB Conversion"]
-    D --> E["CLAHE on Lightness Channel"]
-    E --> F["Percentile-Based White Balancing"]
-    F --> G["LAB Normalisation"]
-    G --> H["Residual U-Net CNN"]
-    H --> I["Residual Correction"]
-    I --> J["Enhanced Underwater Image"]
-    J --> K["Quality Evaluation"]
-    K --> L["UCIQE | UIQM | PSNR | SSIM"]
-```
+### 8. Final Enhanced Image
 
-**Note:** Quality metrics are calculated after image enhancement. They are used for evaluation and comparison, not as an automatic feedback controller during inference.
+The final output combines classical enhancement and CNN-based refinement.
+
+The resulting image aims to provide:
+
+- Better color balance.
+- Improved contrast.
+- Enhanced visibility.
+- More natural-looking colors.
+- Better preservation of image structures.
 
 ---
 
 ## 🧠 Deep Learning Architecture
 
-The project uses a compact **Residual U-Net Convolutional Neural Network** developed using TensorFlow and Keras.
-
-The network follows an encoder-bottleneck-decoder architecture.
+The deep learning component uses a Residual U-Net model implemented with TensorFlow/Keras.
 
 ### Architecture Components
 
-| Component | Configuration | Purpose |
-|---|---|---|
-| Encoder 1 | 32 filters | Extracts low-level image features. |
-| Encoder 2 | 64 filters | Learns more complex spatial features. |
-| Encoder 3 | 128 filters | Captures deeper image representations. |
-| Bottleneck | 256 filters | Processes high-level features. |
-| Decoder | Bilinear upsampling | Reconstructs image features. |
-| Skip Connections | Encoder-to-decoder connections | Retain spatial information and details. |
-| Output Layer | 1 × 1 convolution, tanh | Predicts residual corrections. |
+| Component | Purpose |
+|---|---|
+| Encoder | Extracts features from the input image. |
+| Bottleneck | Learns deeper and more complex image representations. |
+| Decoder | Reconstructs image information using extracted features. |
+| Skip Connections | Preserve spatial information between encoder and decoder stages. |
+| Output Layer | Produces the final learned image refinement. |
+| Residual Learning | Applies learned corrections to the enhanced input image. |
 
-The model contains approximately **1.95 million parameters**.
+### Network Structure
 
-### Why Residual Learning?
+The model contains multiple encoder and decoder stages with progressively changing feature dimensions.
 
-Instead of asking the CNN to reconstruct an entire enhanced image, residual learning allows the model to predict only the correction required.
+- Initial encoder stage: 32 filters.
+- Second encoder stage: 64 filters.
+- Third encoder stage: 128 filters.
+- Bottleneck stage: 256 filters.
+- Decoder stages: Bilinear upsampling with skip connections.
+- Output: A convolutional layer that generates the learned residual correction.
 
-The final output is calculated as:
-
-\[
-LAB_{\text{output}}=LAB_{\text{input}}+0.16R
-\]
-
-Where \(R\) represents the residual predicted by the CNN.
-
-This approach provides a controlled way of refining the preprocessed image.
-
-### Composite Loss Function
-
-The CNN uses a composite loss function with five components:
-
-1. L1 reconstruction loss
-2. SSIM-based structural loss
-3. Total Variation loss
-4. UCIQE-related surrogate term
-5. Sharpness-related surrogate term
-
-The implemented objective is:
-
-\[
-\begin{aligned}
-Loss={}&0.50L_1+0.25(1-SSIM_L)+0.003TV\\
-&-0.15UCIQE_s-0.08Sharp_s
-\end{aligned}
-\]
-
-The combination encourages the network to learn pseudo-target reconstruction while considering structural information, smoothness and image-quality-related characteristics.
+The model is designed to learn image enhancement features while retaining useful spatial information.
 
 ---
 
-## 🗂️ Dataset and Training
+## 📂 Dataset
 
-### Dataset: U45
+The project uses the **U45 Underwater Image Dataset**.
 
-The project uses the **U45 Underwater Image Dataset**, consisting of 45 real underwater images.
-
-The dataset covers three underwater image categories:
+The dataset contains 45 underwater images representing three different underwater conditions.
 
 | Image Category | Number of Images |
 |---|---:|
@@ -286,337 +209,351 @@ The dataset covers three underwater image categories:
 | Hazy Water | 15 |
 | **Total** | **45** |
 
-### Dataset Split
+### Dataset Distribution
+
+The dataset is divided into training and testing subsets.
 
 | Dataset | Number of Images |
 |---|---:|
-| Training | 20 |
-| Testing | 25 |
+| Training Set | 20 |
+| Testing Set | 25 |
 | **Total** | **45** |
 
-The category-wise split uses a fixed random seed of 42.
+The dataset split uses a fixed random seed to maintain reproducibility.
 
-The held-out testing set contains 9 green-water, 8 blue-water and 8 hazy-water images.
+The held-out testing set contains images from all three categories:
 
-### Pseudo-Target Generation
+- Green water: 9 images.
+- Blue water: 8 images.
+- Hazy water: 8 images.
 
-The U45 dataset does not provide clean reference images for the degraded underwater inputs.
-
-To train the CNN, the project generates pseudo-targets using controlled LAB-based enhancement operations.
-
-The pseudo-target generation process includes:
-
-- CLAHE applied to the lightness channel.
-- Lightness blending using 60% original and 40% enhanced lightness.
-- Moving the a and b colour channels 12% towards the neutral value of 128.
-- Selecting the CLAHE clip limit based on average lightness.
-
-The generated pseudo-targets provide enhancement examples for CNN training. They should not be interpreted as genuine clean ground-truth images.
-
-### Training Configuration
-
-| Parameter | Value |
-|---|---|
-| Framework | TensorFlow / Keras |
-| Input Size | 256 × 256 |
-| Optimiser | Adam |
-| Initial Learning Rate | 0.001 |
-| Batch Size | 4 |
-| Maximum Epochs | 120 |
-| Data Augmentation | Horizontal Flipping |
-| Augmented Training Pairs | 40 |
-| Validation Split | 15% |
-| Random Seed | 42 |
-| Loss Function | Composite UCIQE-Guided Loss |
-
-The training process also uses learning-rate reduction, early stopping and model checkpointing.
-
-In the reported experiment, the lowest validation loss was reached at approximately epoch 58. Early stopping occurred at epoch 78, and the best weights were restored.
+**Note:** The original dataset is not included in this repository. Users need to obtain the dataset separately before running the complete notebook.
 
 ---
 
-## 📊 Performance Evaluation
+## 🏋️ Model Training
 
-To assess the quality of the enhanced images, the project uses four evaluation metrics.
+The CNN is trained using enhanced images and automatically generated pseudo-targets.
 
-| Metric | Full Form | What It Measures |
-|---|---|---|
-| **UCIQE** | Underwater Colour Image Quality Evaluation | Colour distribution, saturation and contrast characteristics. |
-| **UIQM** | Underwater Image Quality Measure | Colourfulness, sharpness and contrast. |
-| **PSNR** | Peak Signal-to-Noise Ratio | Pixel-level similarity between images. |
-| **SSIM** | Structural Similarity Index | Structural similarity between images. |
+Since clean ground-truth images are not available for the underwater dataset, pseudo-targets are generated using classical image enhancement techniques.
 
-### Overall Performance Comparison
+### Pseudo-Target Generation
 
-The framework evaluates three image versions:
+The pseudo-target generation process uses:
 
-- Original underwater image
-- Classical enhancement using UWBal and percentile-based white balancing
-- CNN-based enhancement using the residual U-Net
+- CLAHE-based enhancement on the lightness channel.
+- Lightness blending to retain information from the original image.
+- Color-channel adjustments towards a more neutral appearance.
+- Adaptive contrast enhancement based on image brightness.
 
-The reported overall results are:
+These pseudo-targets provide approximate enhancement references for supervised training.
 
-| Metric | Original | Classical Enhancement | CNN Enhancement |
+### Training Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Input Image Size | 256 × 256 |
+| Training Pairs | 40 augmented pairs |
+| Data Augmentation | Horizontal flipping |
+| Validation Split | 15% |
+| Optimizer | Adam |
+| Learning Rate | 0.001 |
+| Batch Size | 4 |
+| Maximum Epochs | 120 |
+| Model Architecture | Residual U-Net |
+| Framework | TensorFlow / Keras |
+
+### Loss Function
+
+The model uses a composite loss function that combines multiple objectives to guide training.
+
+The loss considers:
+
+- L1 reconstruction loss for image-level differences.
+- SSIM-based structural loss for preserving image structure.
+- Total Variation loss for reducing unwanted visual noise.
+- UCIQE-related loss for improving underwater image quality characteristics.
+- Sharpness-related loss for retaining image details.
+
+### Training Optimization
+
+The training process includes:
+
+- Early stopping to prevent unnecessary training.
+- Learning rate reduction when validation performance stops improving.
+- Model checkpointing to preserve the best-performing model.
+- Restoration of the best validation weights.
+
+The best validation performance was observed around epoch 58, and training stopped at epoch 78.
+
+---
+
+## 📊 Model Evaluation
+
+The framework evaluates image enhancement performance using four image quality metrics.
+
+| Metric | Purpose |
+|---|---|
+| UCIQE | Measures underwater image quality using color, contrast, and saturation characteristics. |
+| UIQM | Evaluates underwater image quality using multiple perceptual quality components. |
+| PSNR | Measures pixel-level similarity between two images. |
+| SSIM | Measures structural similarity between two images. |
+
+### Evaluation Results
+
+The following table presents the average evaluation results obtained during the project.
+
+| Metric | Original Images | Classical Enhancement | CNN Enhancement |
 |---|---:|---:|---:|
 | UCIQE | 0.548 | 0.650 | **0.690** |
 | UIQM | 0.764 | 0.940 | **0.961** |
-| PSNR (dB) | — | 18.76 | **19.85** |
+| PSNR | — | 18.76 | **19.85** |
 | SSIM | — | **0.786** | 0.727 |
 
-### Key Observations
+### Result Analysis
 
-- CNN-based enhancement achieved the highest reported UCIQE score of **0.690**.
-- CNN-based enhancement achieved the highest reported UIQM score of **0.961**.
-- The CNN-based approach achieved a PSNR of **19.85 dB**, compared with 18.76 dB for classical enhancement.
-- Classical enhancement achieved a higher SSIM value of **0.786**, compared with 0.727 for CNN enhancement.
-- The results demonstrate that improvements in underwater image quality do not necessarily mean every individual metric will improve.
+- **UCIQE:** The CNN-enhanced images achieved the highest score, indicating improvement in underwater color and contrast characteristics.
+- **UIQM:** The CNN-based approach achieved the highest score, showing improved overall underwater image quality according to this metric.
+- **PSNR:** The CNN-enhanced images achieved a higher score than the classical enhancement results.
+- **SSIM:** Classical enhancement achieved a higher score than CNN enhancement, indicating better structural similarity under this evaluation setup.
 
-**Important evaluation detail:** UCIQE and UIQM are no-reference metrics. PSNR and SSIM are calculated against the original input image because clean reference images are unavailable. Therefore, PSNR and SSIM represent similarity to the original input, not similarity to a perfect enhanced reference.
+The results show that CNN-based refinement improves several image quality measurements, although not every metric improves simultaneously.
+
+**Evaluation Note:** Clean reference images are not available for this dataset. Therefore, PSNR and SSIM are calculated using the original input images as the comparison reference. These values should be interpreted in that context and do not represent similarity to a perfect ground-truth enhanced image.
 
 ---
 
 ## 🖼️ Visual Results
 
-Explore the visual outputs generated by the enhancement framework.
+The following examples demonstrate the enhancement results across different underwater conditions.
 
-### 1. Underwater Image Enhancement Comparisons
+### 1. Green Water Image Enhancement
 
-The following examples demonstrate the system's behaviour under different underwater conditions.
+<p align="center">
+  <img src="results/green_water_comparison.png" alt="Green Water Image Enhancement Comparison" width="90%">
+</p>
 
-<table>
-  <tr>
-    <th>Green Water</th>
-    <th>Blue Water</th>
-  </tr>
-  <tr>
-    <td>
-      <img src="results/green_water_comparison.png" alt="Green Water Comparison">
-    </td>
-    <td>
-      <img src="results/blue_water_comparison.png" alt="Blue Water Comparison">
-    </td>
-  </tr>
-</table>
+The enhancement process reduces the greenish appearance and improves the overall visibility and color balance of the underwater image.
 
-**Green-water enhancement:** Demonstrates colour correction and visibility improvement for green-dominant underwater scenes.
+### 2. Blue Water Image Enhancement
 
-**Blue-water enhancement:** Demonstrates correction of blue-dominant underwater scenes affected by wavelength-dependent colour loss.
+<p align="center">
+  <img src="results/blue_water_comparison.png" alt="Blue Water Image Enhancement Comparison" width="90%">
+</p>
 
-### Hazy-Water Enhancement
+The enhancement process improves the color appearance of blue-dominant underwater scenes while improving contrast and visibility.
 
-<img src="results/hazy_water_comparison.png" alt="Hazy Water Comparison" width="100%">
+### 3. Hazy Water Image Enhancement
 
-Demonstrates the enhancement of an underwater scene affected by haze and reduced visibility.
+<p align="center">
+  <img src="results/hazy_water_comparison.png" alt="Hazy Water Image Enhancement Comparison" width="90%">
+</p>
 
-### 2. CNN Training Performance
-
-<img src="results/training_curve.png" alt="CNN Training Curve" width="85%">
-
-The training curve illustrates the variation in training and validation loss throughout the model-training process.
-
-### 3. Average Image Quality Metrics
-
-The following visualisations show the average evaluation scores obtained during experimentation.
-
-<table>
-  <tr>
-    <th>Average UCIQE</th>
-    <th>Average UIQM</th>
-  </tr>
-  <tr>
-    <td><img src="results/average_UCIQE.png" alt="Average UCIQE"></td>
-    <td><img src="results/average_UIQM.png" alt="Average UIQM"></td>
-  </tr>
-  <tr>
-    <th>Average PSNR</th>
-    <th>Average SSIM</th>
-  </tr>
-  <tr>
-    <td><img src="results/average_PSNR.png" alt="Average PSNR"></td>
-    <td><img src="results/average_SSIM.png" alt="Average SSIM"></td>
-  </tr>
-</table>
-
-### 4. Detailed Evaluation Data
-
-The `evaluation/` directory contains the quantitative evaluation tables:
-
-- `metrics_per_image.csv` — Image-wise evaluation results for the different enhancement methods.
-- `metrics_summary.csv` — Summary of evaluation results across enhancement methods.
+The enhancement process improves the appearance of hazy underwater images by increasing visibility and enhancing local contrast.
 
 ---
 
-## 🛠️ Technology Stack
+## 📈 Training and Evaluation Graphs
 
-The project uses the following tools, frameworks and libraries:
+### Model Training Curve
+
+<p align="center">
+  <img src="results/training_curve.png" alt="Model Training Curve" width="85%">
+</p>
+
+The training curve illustrates the model's learning behaviour throughout the training process.
+
+### Average Evaluation Metrics
+
+**UCIQE**
+
+<p align="center">
+  <img src="results/average_UCIQE.png" alt="Average UCIQE Comparison" width="85%">
+</p>
+
+**UIQM**
+
+<p align="center">
+  <img src="results/average_UIQM.png" alt="Average UIQM Comparison" width="85%">
+</p>
+
+**PSNR**
+
+<p align="center">
+  <img src="results/average_PSNR.png" alt="Average PSNR Comparison" width="85%">
+</p>
+
+**SSIM**
+
+<p align="center">
+  <img src="results/average_SSIM.png" alt="Average SSIM Comparison" width="85%">
+</p>
+
+---
+
+## 🖥️ Interactive Gradio Interface
+
+The project also includes an interactive interface developed using Gradio.
+
+The interface allows users to upload underwater images and experiment with different enhancement settings.
+
+### Interface Features
+
+- Upload an underwater image.
+- View the enhanced output.
+- Adjust CNN residual strength.
+- Control image blending strength.
+- Modify post-processing intensity.
+- Adjust chroma guard settings.
+- Experiment with enhancement parameters.
+
+The interface makes the framework easier to test without requiring users to manually modify the enhancement pipeline.
+
+**Note:** The trained CNN model must be available before using the CNN-based refinement functionality. The model file is not included in this repository because of its large size.
+
+---
+
+## 🛠️ Technologies and Libraries
+
+The project uses the following technologies and libraries:
 
 | Technology | Application |
 |---|---|
 | Python | Core programming language |
 | TensorFlow | Deep learning framework |
-| Keras | CNN architecture and model training |
-| OpenCV | Image processing and colour-space conversion |
-| NumPy | Numerical operations and image-array processing |
-| Pandas | Data manipulation and evaluation tables |
-| Matplotlib | Graphs and visualisation |
-| scikit-image | Image-processing and evaluation utilities |
-| Gradio | Interactive image-enhancement interface |
-| Google Colab | Notebook development and model training |
-| VS Code | Local development and editing |
+| Keras | CNN model development |
+| OpenCV | Image processing and enhancement |
+| NumPy | Numerical operations |
+| Pandas | Dataset and evaluation data handling |
+| Matplotlib | Visualization and plotting |
+| scikit-image | Image quality evaluation |
+| Gradio | Interactive user interface |
+| Google Colab | Notebook execution and model training |
+| Jupyter Notebook | Development environment |
 
 ---
 
 ## 📁 Project Structure
 
+The repository is organized as follows:
+
 ```text
 Underwater-Image-Enhancement-Using-Deep-Learning/
 │
 ├── Underwater_Image_Enhancement.ipynb
+│
 ├── Adaptive Underwater Image Enhancement Pipeline.png
-├── README.md
+│
 ├── requirements.txt
 │
+├── README.md
+│
 ├── evaluation/
-│   ├── README.md
 │   ├── metrics_per_image.csv
-│   └── metrics_summary.csv
+│   ├── metrics_summary.csv
+│   └── README.md
 │
 └── results/
-    ├── README.md
     ├── green_water_comparison.png
     ├── blue_water_comparison.png
     ├── hazy_water_comparison.png
-    ├── average_PSNR.png
-    ├── average_SSIM.png
+    ├── training_curve.png
     ├── average_UCIQE.png
     ├── average_UIQM.png
-    └── training_curve.png
+    ├── average_PSNR.png
+    ├── average_SSIM.png
+    └── README.md
 ```
-
-### Important Files
-
-| File | Description |
-|---|---|
-| `Underwater_Image_Enhancement.ipynb` | Main notebook containing the complete enhancement and training workflow. |
-| `requirements.txt` | Required Python dependencies. |
-| `evaluation/` | Quantitative image-quality evaluation results. |
-| `results/` | Comparison images, training curves and average metric graphs. |
-| `Adaptive Underwater Image Enhancement Pipeline.png` | Visual representation of the enhancement pipeline. |
-
-The U45 dataset and trained `.keras` model are not included in the repository. The trained model can be generated by executing the notebook's training section.
 
 ---
 
-## 💻 Installation and Setup
+## 🚀 Getting Started
 
-### Prerequisites
+Follow the instructions below to run the project.
 
-Before running the project, ensure that you have:
-
-- Python 3.x
-- Google Colab or a local Python environment
-- U45 underwater image dataset
-- Required Python libraries
-- GPU support recommended for CNN training
-
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/Underwater-Image-Enhancement-Using-Deep-Learning.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Underwater-Image-Enhancement-Using-Deep-Learning
 ```
 
-### Step 3: Create a Virtual Environment
+### 3. Install Dependencies
 
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### Step 4: Install Dependencies
+Install the required Python libraries using the requirements file.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Open the Notebook
+### 4. Open the Notebook
 
-Open:
+Open the following notebook:
 
-`Underwater_Image_Enhancement.ipynb`
+```text
+Underwater_Image_Enhancement.ipynb
+```
 
-You can use Google Colab, Jupyter Notebook or VS Code.
+You can run it using Google Colab or Jupyter Notebook.
 
-**Google Colab is recommended**, as the notebook was developed around a Colab-based workflow.
+### 5. Configure the Dataset
 
-### Step 6: Configure the Dataset
+Obtain the U45 dataset separately and update the dataset path in the notebook according to your environment.
 
-- Obtain the U45 dataset from its authorised source.
-- Extract the dataset.
-- Configure the dataset directory in the notebook.
-- Mount Google Drive if required by the notebook.
+If you are using Google Colab, configure Google Drive access and update the relevant file paths.
 
-### Step 7: Execute the Notebook
+### 6. Run the Notebook
 
-Run the notebook cells in order to:
+Execute the notebook cells in sequence.
 
-1. Install and import dependencies.
-2. Load the U45 dataset.
-3. Apply UWBal preprocessing.
-4. Perform percentile-based white balancing.
-5. Generate LAB-based pseudo-targets.
-6. Build the residual U-Net CNN.
-7. Train the model.
-8. Generate enhanced images.
-9. Calculate image-quality metrics.
-10. Export graphs, comparison images and CSV files.
-11. Launch the Gradio interface.
+The notebook covers:
 
-**Note:** The trained model is not included in the repository. Execute the training section before running the CNN inference and Gradio sections, unless a compatible trained model is already available.
+- Dataset loading and preprocessing.
+- Adaptive white balancing.
+- Percentile-based white balancing.
+- CLAHE enhancement.
+- LAB color space processing.
+- CNN architecture creation.
+- Pseudo-target generation.
+- Model training.
+- Image enhancement.
+- Evaluation metrics.
+- Result visualization.
+- Gradio interface.
+
+**Important:** The trained model is not included in this repository. Run the training section to generate the model checkpoint before executing the CNN inference and Gradio sections.
 
 ---
 
-## 🖥️ Interactive Demonstration
+## 📄 Evaluation Files
 
-The project also includes an interactive interface built using **Gradio**.
+The `evaluation/` directory contains the CSV files generated during the evaluation process.
 
-It allows users to test underwater image enhancement through a simple interface.
+| File | Description |
+|---|---|
+| `metrics_per_image.csv` | Contains individual image evaluation results. |
+| `metrics_summary.csv` | Contains summarized evaluation results. |
 
-Available functionality includes:
-
-- Uploading an underwater image.
-- Viewing the enhanced output.
-- Inspecting enhancement results.
-- Adjusting CNN residual strength.
-- Adjusting blending strength.
-- Controlling post-processing intensity.
-- Using a chroma guard option to limit extreme colour values.
-
-The interface requires the trained CNN model to be available at the configured model path.
+These files allow users to examine the performance of different enhancement stages in a structured format.
 
 ---
 
 ## ⚠️ Limitations
 
-Although the framework provides a multi-stage approach to underwater image enhancement, some limitations remain:
+Although the framework improves several aspects of underwater image quality, it has some limitations:
 
-- The U45 dataset contains a relatively small number of images.
-- The CNN uses generated pseudo-targets rather than genuine clean reference images.
-- Some underwater images may retain residual blue, green or warm colour casts.
-- Enhancement performance can vary with lighting, visibility and water conditions.
-- CNN refinement may not improve every image or every evaluation metric.
-- PSNR and SSIM are calculated against the original input rather than a clean enhanced reference.
-- Training the CNN benefits from GPU acceleration.
+- The dataset contains a relatively small number of images.
+- Clean ground-truth images are unavailable.
+- Pseudo-targets provide approximate enhancement references rather than perfect targets.
+- Enhancement performance may vary depending on underwater lighting and environmental conditions.
+- Different evaluation metrics may show different trends.
+- CNN training and inference can benefit from GPU acceleration.
+- The trained model is not included in the repository.
 
 ---
 
@@ -624,27 +561,47 @@ Although the framework provides a multi-stage approach to underwater image enhan
 
 The framework can be extended in several ways:
 
-- Expand training and testing using larger underwater image datasets.
-- Introduce paired underwater and reference images for supervised learning.
-- Improve adaptive parameter selection for different underwater environments.
-- Explore attention-based CNNs and multi-scale feature extraction.
-- Improve haze removal and low-visibility enhancement.
-- Optimise the model for real-time underwater image processing.
-- Evaluate performance across additional datasets.
-- Explore deployment for underwater robotics, marine research and autonomous underwater systems.
+- Train the model on larger and more diverse underwater datasets.
+- Use paired underwater and clean reference images.
+- Explore attention-based CNN architectures.
+- Experiment with multi-scale feature extraction.
+- Improve haze and backscatter removal.
+- Optimize the model for real-time underwater image enhancement.
+- Evaluate performance on additional underwater datasets.
+- Include human-based visual quality assessments.
+- Improve generalization across different underwater environments.
 
 ---
 
-## ⭐ If You Find This Project Interesting
+## 💡 Applications
 
-If this project is useful for your learning, research or development work, consider giving the repository a **Star ⭐** on GitHub.
+Underwater image enhancement has several practical applications:
 
-Contributions, suggestions and feedback are always welcome!
+- Marine biology and aquatic research.
+- Underwater photography and videography.
+- Coral reef monitoring.
+- Marine life observation.
+- Underwater robotics.
+- Subsea exploration.
+- Oceanographic research.
+- Underwater object detection and recognition.
+
+---
+
+## ⭐ Conclusion
+
+This project demonstrates a hybrid approach to underwater image enhancement by combining classical image processing techniques with deep learning-based refinement.
+
+The framework uses adaptive white balancing, percentile-based color correction, CLAHE, LAB color space processing, and a Residual U-Net CNN to improve underwater image appearance.
+
+The evaluation results demonstrate improvements in several underwater image quality metrics, particularly UCIQE, UIQM, and PSNR, compared with the classical enhancement stage.
+
+By combining traditional image enhancement methods with a CNN-based refinement model, the project provides a practical framework for improving the visibility, color balance, and overall appearance of underwater images.
 
 ---
 
 <p align="center">
-  <strong>🌊 Making Underwater Images Clearer with Deep Learning</strong>
+  <strong>🌊 Underwater Image Enhancement Using Deep Learning</strong>
   <br>
-  Adaptive Image Processing • Computer Vision • CNN-Based Enhancement
+  <em>Enhancing underwater visibility through adaptive image processing and deep learning.</em>
 </p>
