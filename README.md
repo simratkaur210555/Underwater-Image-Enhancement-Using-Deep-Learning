@@ -476,7 +476,7 @@ Follow the instructions below to run the project.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/Underwater-Image-Enhancement-Using-Deep-Learning.git
+git clone https://github.com/simratkaur210555/Underwater-Image-Enhancement-Using-Deep-Learning.git
 ```
 
 ### 2. Navigate to the Project Directory
