@@ -410,7 +410,9 @@ The interface allows users to upload underwater images and experiment with diffe
 The interface makes the framework easier to test without requiring users to manually modify the enhancement pipeline.
 
 **Note:** The trained CNN model must be available before using the CNN-based refinement functionality. The model file is not included in this repository because of its large size.
-
+<p align="center">
+  <img src="gradio_preview.png" alt="Gradio Interactive Interface Preview" width="90%">
+</p>
 ---
 
 ## 🛠️ Technologies and Libraries
